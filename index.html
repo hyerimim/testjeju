@@ -1,1 +1,630 @@
-<h1>메인 페이지야!</h1>
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive Board</title>
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #687383;
+      --line: #dde2e7;
+      --dark: #111827;
+      --soft: #f0f2f4;
+      --success: #0f766e;
+      --danger: #b42318;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 32px 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: var(--surface);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    main {
+      padding: 28px 0 48px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 11px 12px;
+      font: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--dark);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      background: var(--dark);
+      color: white;
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .status {
+      min-height: 20px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      letter-spacing: -0.04em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tools input {
+      flex: 1;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .filter.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 3px 7px;
+    }
+
+    .note {
+      margin: 12px 0 0;
+      color: #3f4a56;
+      white-space: pre-wrap;
+    }
+
+    .rating {
+      font-weight: 800;
+      color: var(--success);
+      white-space: nowrap;
+    }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed #b8c0cc;
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .guide {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .topbar,
+      .tools {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <h1>Archive Board</h1>
+          <p class="subtitle">책, 영화, 강의, 전시를 한 곳에 정리하는 심플 기록장</p>
+        </div>
+      </div>
+      <div class="badge" id="modeBadge">Local preview mode</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="panel">
+        <h2>새 기록 추가</h2>
+        <form id="archiveForm">
+          <div class="row">
+            <div>
+              <label for="category">분류</label>
+              <select id="category" name="category" required>
+                <option value="책">책</option>
+                <option value="영화">영화</option>
+                <option value="강의">강의</option>
+                <option value="전시">전시</option>
+                <option value="음악">음악</option>
+              </select>
+            </div>
+            <div>
+              <label for="rating">평점</label>
+              <select id="rating" name="rating" required>
+                <option value="5">5</option>
+                <option value="4">4</option>
+                <option value="3">3</option>
+                <option value="2">2</option>
+                <option value="1">1</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="title">제목</label>
+          <input id="title" name="title" type="text" placeholder="예: 데미안, 인터스텔라, UX 강의" required />
+
+          <label for="tag">태그</label>
+          <input id="tag" name="tag" type="text" placeholder="예: 인생작, 공부용, 추천" />
+
+          <label for="note">메모</label>
+          <textarea id="note" name="note" placeholder="기억하고 싶은 문장이나 감상을 적어보세요."></textarea>
+
+          <button class="submit" type="submit">기록 저장</button>
+          <div class="status" id="status"></div>
+        </form>
+
+        <div class="guide">
+          Google Sheets에 연결하면 이 폼으로 입력한 내용이 시트에 저장됩니다.
+        </div>
+      </section>
+
+      <section>
+        <div class="stats">
+          <div class="stat">
+            <strong id="totalCount">0</strong>
+            <span>전체 기록</span>
+          </div>
+          <div class="stat">
+            <strong id="avgRating">0.0</strong>
+            <span>평균 평점</span>
+          </div>
+          <div class="stat">
+            <strong id="topCategory">-</strong>
+            <span>가장 많은 분류</span>
+          </div>
+        </div>
+
+        <div class="tools">
+          <input id="searchInput" type="search" placeholder="제목, 태그, 메모 검색" />
+          <button class="secondary" type="button" id="refreshBtn">새로고침</button>
+        </div>
+
+        <div class="filters" id="filters"></div>
+        <div class="list" id="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const demoItems = [
+      {
+        createdAt: "2026-07-15 10:20",
+        category: "책",
+        title: "아주 작은 습관의 힘",
+        rating: 5,
+        tag: "실천",
+        note: "작게 시작해서 매일 반복하는 시스템이 중요하다는 점이 좋았다."
+      },
+      {
+        createdAt: "2026-07-14 21:10",
+        category: "영화",
+        title: "인터스텔라",
+        rating: 5,
+        tag: "인생작",
+        note: "다시 봐도 음악과 장면의 힘이 강하다."
+      },
+      {
+        createdAt: "2026-07-12 18:00",
+        category: "강의",
+        title: "HTML/CSS 기초",
+        rating: 4,
+        tag: "웹개발",
+        note: "구조를 먼저 잡고 CSS를 입히는 흐름이 이해됐다."
+      }
+    ];
+
+    const state = {
+      items: [],
+      category: "전체",
+      search: ""
+    };
+
+    const form = document.getElementById("archiveForm");
+    const list = document.getElementById("list");
+    const filters = document.getElementById("filters");
+    const searchInput = document.getElementById("searchInput");
+    const statusEl = document.getElementById("status");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const modeBadge = document.getElementById("modeBadge");
+
+    function isAppsScript() {
+      return typeof google !== "undefined" && google.script && google.script.run;
+    }
+
+    function setStatus(message, type = "normal") {
+      statusEl.textContent = message;
+      statusEl.style.color = type === "error" ? "var(--danger)" : "var(--muted)";
+    }
+
+    function loadItems() {
+      setStatus("불러오는 중...");
+
+      if (isAppsScript()) {
+        modeBadge.textContent = "Google Sheets connected";
+        google.script.run
+          .withSuccessHandler((items) => {
+            state.items = Array.isArray(items) ? items : [];
+            setStatus("불러오기 완료");
+            render();
+          })
+          .withFailureHandler((error) => {
+            setStatus(error.message || "불러오기에 실패했습니다.", "error");
+          })
+          .getItems();
+      } else {
+        modeBadge.textContent = "Local preview mode";
+        const saved = localStorage.getItem("archive-board-items");
+        state.items = saved ? JSON.parse(saved) : demoItems;
+        setStatus("로컬 미리보기입니다. Apps Script에 올리면 Sheets와 연결됩니다.");
+        render();
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem("archive-board-items", JSON.stringify(state.items));
+    }
+
+    function renderFilters() {
+      const categories = ["전체", ...new Set(state.items.map((item) => item.category).filter(Boolean))];
+      filters.innerHTML = categories.map((category) => `
+        <button class="filter ${state.category === category ? "active" : ""}" type="button" data-category="${category}">
+          ${category}
+        </button>
+      `).join("");
+    }
+
+    function getFilteredItems() {
+      const keyword = state.search.trim().toLowerCase();
+
+      return state.items.filter((item) => {
+        const matchesCategory = state.category === "전체" || item.category === state.category;
+        const text = `${item.title} ${item.tag} ${item.note} ${item.category}`.toLowerCase();
+        const matchesSearch = !keyword || text.includes(keyword);
+        return matchesCategory && matchesSearch;
+      });
+    }
+
+    function renderStats() {
+      const total = state.items.length;
+      const avg = total
+        ? state.items.reduce((sum, item) => sum + Number(item.rating || 0), 0) / total
+        : 0;
+
+      const counts = state.items.reduce((acc, item) => {
+        acc[item.category] = (acc[item.category] || 0) + 1;
+        return acc;
+      }, {});
+
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("avgRating").textContent = avg.toFixed(1);
+      document.getElementById("topCategory").textContent = top ? top[0] : "-";
+    }
+
+    function renderList() {
+      const items = getFilteredItems();
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">표시할 기록이 없습니다.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item) => `
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <div class="meta">
+                <span>${escapeHtml(item.category)}</span>
+                <span>${escapeHtml(item.createdAt || "")}</span>
+                ${item.tag ? `<span class="tag">#${escapeHtml(item.tag)}</span>` : ""}
+              </div>
+            </div>
+            <div class="rating">${"★".repeat(Number(item.rating || 0))}</div>
+          </div>
+          ${item.note ? `<p class="note">${escapeHtml(item.note)}</p>` : ""}
+        </article>
+      `).join("");
+    }
+
+    function render() {
+      renderStats();
+      renderFilters();
+      renderList();
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const item = {
+        category: formData.get("category"),
+        title: formData.get("title").trim(),
+        rating: Number(formData.get("rating")),
+        tag: formData.get("tag").trim(),
+        note: formData.get("note").trim()
+      };
+
+      if (!item.title) {
+        setStatus("제목을 입력하세요.", "error");
+        return;
+      }
+
+      setStatus("저장 중...");
+
+      if (isAppsScript()) {
+        google.script.run
+          .withSuccessHandler((items) => {
+            state.items = Array.isArray(items) ? items : [];
+            form.reset();
+            setStatus("Google Sheets에 저장되었습니다.");
+            render();
+          })
+          .withFailureHandler((error) => {
+            setStatus(error.message || "저장에 실패했습니다.", "error");
+          })
+          .addItem(item);
+      } else {
+        state.items.unshift({
+          ...item,
+          createdAt: new Date().toLocaleString("ko-KR")
+        });
+        saveLocal();
+        form.reset();
+        setStatus("로컬 저장 완료. Sheets 연결 후에는 시트에 저장됩니다.");
+        render();
+      }
+    });
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-category]");
+      if (!button) return;
+      state.category = button.dataset.category;
+      render();
+    });
+
+    searchInput.addEventListener("input", (event) => {
+      state.search = event.target.value;
+      renderList();
+    });
+
+    refreshBtn.addEventListener("click", loadItems);
+
+    loadItems();
+  </script>
+</body>
+</html>
