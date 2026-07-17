@@ -1,90 +1,282 @@
-# 바람길 제주
+# 🌬️ 바람길 제주
 
-제주도의 풍향·풍속과 방풍 지형을 고려해 **바람을 덜 맞는 경로**를 비교하는 지도형 반응형 웹 앱입니다. NAVER 지도처럼 지도 위에 길찾기 패널과 컨트롤을 배치했고, 하늘색·바다색·감귤색으로 제주 분위기를 구성했습니다.
+> **가장 빠른 길이 아니라, 바람을 조금 덜 맞는 길을 찾는 제주 이동 웹 서비스**
 
-## 실행
+<p align="center">
+  <img src="./docs/images/baramgil-desktop.png" alt="바람길 제주 데스크톱 화면" width="100%" />
+</p>
+
+## 프로젝트 소개
+
+제주는 아름다운 풍경만큼이나 바람이 강한 곳입니다.  
+비가 오는 날 우산을 쓰기 어렵거나, 여행을 위해 예쁘게 준비한 옷과 머리가 바람 때문에 흐트러지는 경험도 자주 생깁니다.
+
+주변에서도 종종 이런 말을 합니다.
+
+> “제주에서는 꾸미는 게 사치야.”
+
+처음에는 단순히 **‘제주의 문제를 웹으로 어떻게 해결할 수 있을까?’**를 고민했습니다.  
+그러다 직접 여러 번 겪었던 가장 현실적인 불편이 바로 **바람**이라는 점을 떠올렸습니다.
+
+기존 지도 서비스가 시간과 거리를 중심으로 빠른 길을 추천한다면, **바람길 제주**는 사용자가 이동할 때 바람을 얼마나 마주칠지를 함께 비교합니다. 여행자가 상황에 따라 빠른 길뿐 아니라 더 편안한 길도 선택할 수 있도록 만든 웹 서비스입니다.
+
+---
+
+## 해결하고 싶은 문제
+
+기존 길찾기는 주로 다음 두 가지를 기준으로 경로를 추천합니다.
+
+- 얼마나 빨리 도착하는지
+- 이동 거리가 얼마나 짧은지
+
+하지만 제주에서는 같은 거리라도 해안이나 탁 트인 구간을 지나느냐, 건물과 지형이 바람을 막아주는 구간을 지나느냐에 따라 이동 경험이 크게 달라질 수 있습니다.
+
+바람길 제주는 **시간·거리·바람 노출 정도를 함께 보여주어**, 사용자가 자신의 상황에 맞는 경로를 직접 선택할 수 있도록 합니다.
+
+---
+
+## 핵심 사용자 경험
+
+### 1. 출발지와 도착지 입력
+
+출발지와 도착지를 입력하거나 현재 위치를 출발지로 설정합니다.  
+출발지와 도착지는 버튼 한 번으로 서로 바꿀 수 있습니다.
+
+### 2. 현재 제주 바람 확인
+
+지도와 검색 패널에서 현재 풍향과 풍속을 확인합니다.  
+숫자만 보여주는 것이 아니라 잔잔, 보통, 강함처럼 체감하기 쉬운 형태로 함께 안내합니다.
+
+### 3. 상황에 맞는 경로 비교
+
+검색 결과에서는 다음 경로를 한 화면에서 비교할 수 있습니다.
+
+| 경로 | 설명 |
+|---|---|
+| **바람 최소 경로** | 바람 노출이 적은 이동을 우선합니다. |
+| **거리·바람 균형 경로** | 이동 시간과 편안함을 함께 고려합니다. |
+| **가장 빠른 경로** | 도착 시간을 가장 우선합니다. |
+
+각 경로에는 예상 시간, 거리, 바람 노출 정도와 방풍 구간 비율을 함께 표시합니다.
+
+### 4. 지도를 넓게 확인
+
+경로 검색 패널이 필요하지 않을 때는 닫아 지도를 넓게 볼 수 있습니다.  
+다시 검색하려면 지도 위의 경로 검색 버튼으로 패널을 열 수 있습니다.
+
+### 5. 현장의 바람 제보
+
+사용자는 현재 위치에서 느낀 바람을 간단히 남길 수 있습니다.
+
+- 체감 바람 세기
+- 위치
+- 메모
+
+제보 내용은 Google Apps Script를 통해 Google Sheets에 저장됩니다.
+
+---
+
+## 주요 기능
+
+- 제주 출발지·도착지 검색
+- 현재 위치를 출발지 또는 제보 위치로 사용
+- 바람 노출을 고려한 세 가지 경로 비교
+- 경로별 예상 시간·거리·바람 노출 표시
+- 현재 풍향·풍속 안내
+- 경로 패널 닫기 및 다시 열기
+- 선택한 경로 저장
+- 경로 요약 공유 또는 복사
+- 체감 바람 현장 제보
+- Google Sheets 제보 저장
+- 데스크톱·태블릿·모바일 반응형 화면
+- GitHub Pages 배포 지원
+
+---
+
+## 화면 구성
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/images/baramgil-mobile.png" alt="바람길 제주 모바일 화면" width="100%" />
+      <br />
+      <strong>모바일 경로 탐색</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/images/baramgil-report.png" alt="바람길 제주 현장 제보 화면" width="100%" />
+      <br />
+      <strong>현장 바람 제보</strong>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Google Sheets에 저장되는 제보
+
+`reports` 시트에는 사용자가 입력한 내용만 간단하게 저장합니다.
+
+| 응답 시각 | 체감 바람 세기 | 위치 | 메모 |
+|---|---|---|---|
+| 자동 기록 | 1~5단계 | 사용자가 입력한 위치 | 선택 입력 |
+
+불필요한 계정 정보는 받지 않으며, 현재 위치는 사용자가 위치 버튼을 누르고 브라우저 권한을 허용했을 때만 사용합니다.
+
+---
+
+## 프로젝트 구조
+
+```text
+baramgil-jeju/
+├── index.html
+├── styles.css
+├── enhancements.css
+├── app.js
+├── config.js
+├── sw.js
+├── site.webmanifest
+├── favicon.svg
+├── favicon-32.png
+├── apple-touch-icon.png
+├── Code.gs
+├── assets/
+│   └── logo-mark.svg
+└── docs/
+    └── images/
+        ├── baramgil-desktop.png
+        ├── baramgil-mobile.png
+        └── baramgil-report.png
+```
+
+| 파일 | 역할 |
+|---|---|
+| `index.html` | 웹페이지 구조와 접근성 요소 |
+| `styles.css` | 기본 화면 디자인과 반응형 레이아웃 |
+| `enhancements.css` | 추가 UI 보정 스타일 |
+| `app.js` | 경로 검색, 지도 표시, 저장, 공유, 제보 처리 |
+| `config.js` | 지도 키와 Apps Script 배포 URL 설정 |
+| `Code.gs` | Google Sheets에 바람 제보를 저장하는 백엔드 |
+| `sw.js` | 정적 파일 캐시와 웹 앱 로딩 보조 |
+
+---
+
+## 로컬에서 실행하기
+
+파일을 직접 더블클릭하는 것보다 로컬 서버로 실행하는 것을 권장합니다.
 
 ```bash
-cd jeju-wind-route
 python3 -m http.server 8080
 ```
 
-브라우저에서 `http://localhost:8080`을 엽니다. API 키가 없어도 내장 제주 디자인 지도와 데모 데이터로 모든 주요 상호작용을 확인할 수 있습니다.
+브라우저에서 다음 주소를 엽니다.
 
-## 완성된 화면/기능
+```text
+http://localhost:8080
+```
 
-- 데스크톱 플로팅 검색 패널과 모바일 바텀시트
-- 출발지·도착지 입력, 추천 장소, 위치 교환, 현재 위치
-- 바람 최소 / 거리·바람 균형 / 가장 빠른 경로 비교
-- 경로 시간·거리·바람 노출·방풍 구간 표시
-- 제주 SVG 데모 지도, 경로·마커·바람 구간 동적 렌더링
-- 바람 레이어와 지도 유형 전환
-- 경로 공유 및 브라우저 저장
-- 현장 바람 신고 모달과 Google Sheets 저장 연동
-- 파비콘, Apple 아이콘, PWA manifest, 서비스 워커
-- 키보드 포커스, ARIA, 모바일 safe-area, reduced-motion 대응
-- NAVER Maps 키 연결용 어댑터
+현재 위치, 서비스 워커, 외부 API 요청은 로컬 서버 또는 HTTPS 환경에서 더 안정적으로 동작합니다.
 
-## Google Sheets 백엔드 연결
+---
 
-1. Google Sheets에서 **확장 프로그램 → Apps Script**를 엽니다.
-2. `google-apps-script.gs` 내용을 `Code.gs`에 붙여넣습니다.
-3. Apps Script에서 `setupSheets()`를 한 번 실행합니다.
-4. **배포 → 새 배포 → 웹 앱**으로 배포합니다.
-5. 발급된 `/exec` URL을 `config.js`에 입력합니다.
+## 환경 설정
 
-```js
+`config.js`에 프로젝트 설정을 입력합니다.
+
+```javascript
 window.BARAMGIL_CONFIG = Object.freeze({
-  NAVER_MAP_KEY_ID: "YOUR_NCP_MAP_KEY_ID",
-  API_BASE_URL: "https://script.google.com/macros/s/배포_ID/exec",
+  NAVER_MAP_KEY_ID: "",
+  API_BASE_URL:
+    "https://script.google.com/macros/s/GOOGLE_APPS_SCRIPT_DEPLOYMENT_ID/exec",
   DEMO_MODE: true,
   APP_NAME: "바람길 제주",
 });
 ```
 
-`setupSheets()`가 만드는 시트는 다음과 같습니다.
+### `API_BASE_URL`
 
-- `wind_data`: 현재 풍향·풍속·돌풍
-- `wind_zones`: 강풍·방풍 구간
-- `places`: 추천 장소
-- `reports`: 사용자 바람 신고
-
-## NAVER Maps 연결
-
-NAVER Cloud Maps의 Web Dynamic Map Key ID를 `config.js`에 넣고 `DEMO_MODE`를 `false`로 변경합니다.
-
-```js
-window.BARAMGIL_CONFIG = Object.freeze({
-  NAVER_MAP_KEY_ID: "발급받은_KEY_ID",
-  API_BASE_URL: "Google Apps Script /exec URL",
-  DEMO_MODE: false,
-  APP_NAME: "바람길 제주",
-});
-```
-
-키를 넣지 않으면 내장 제주 디자인 지도가 계속 사용됩니다.
-
-## 파일 구조
+Google Apps Script 웹 앱을 배포한 뒤 발급된 `/exec` 주소를 입력합니다.
 
 ```text
-jeju-wind-route/
-├─ index.html
-├─ styles.css
-├─ app.js
-├─ config.js
-├─ config.example.js
-├─ google-apps-script.gs
-├─ apps-script/Code.gs
-├─ sw.js
-├─ site.webmanifest
-├─ favicon.svg
-├─ favicon-32.png
-├─ apple-touch-icon.png
-├─ icon-192.png
-├─ icon-512.png
-└─ assets/logo-mark.svg
+https://script.google.com/macros/s/배포_ID/exec
 ```
 
-## 실제 도로 경로 API 연결 시
+`/dev` 주소가 아니라 `/exec` 주소를 사용해야 합니다.
 
-현재 데모 경로는 화면 검증을 위한 시뮬레이션입니다. 실제 서비스에서는 NAVER Directions 또는 별도 경로 API에서 받은 도로 좌표를 `renderLiveMap()`의 polyline path로 전달하고, 각 구간을 `wind_zones`와 교차 계산하도록 확장하면 됩니다.
+### `NAVER_MAP_KEY_ID`
+
+NAVER Maps를 사용할 때 발급받은 지도 키를 입력합니다.  
+프로젝트의 디자인 지도를 그대로 사용한다면 빈 문자열로 둘 수 있습니다.
+
+### `DEMO_MODE`
+
+```javascript
+DEMO_MODE: true
+```
+
+프로젝트에 포함된 디자인 지도를 사용합니다.
+
+```javascript
+DEMO_MODE: false
+```
+
+`NAVER_MAP_KEY_ID`가 설정되어 있을 때 NAVER Maps를 불러옵니다.
+
+---
+
+## Google Sheets 연결
+
+### 1. Apps Script 코드 등록
+
+1. 제보를 저장할 Google Sheets를 만듭니다.
+2. `확장 프로그램 → Apps Script`를 엽니다.
+3. `Code.gs` 내용을 붙여 넣습니다.
+4. `setupSheets()`를 한 번 실행하고 권한을 승인합니다.
+5. `reports` 시트가 생성되었는지 확인합니다.
+
+### 2. 웹 앱 배포
+
+Apps Script를 웹 앱으로 배포합니다.
+
+```text
+실행 사용자: 나
+접근 권한: 모든 사용자
+```
+
+배포 후 `/exec`로 끝나는 주소를 복사합니다.
+
+### 3. 프론트에 URL 입력
+
+복사한 주소를 `config.js`의 `API_BASE_URL`에 넣습니다.
+
+```javascript
+API_BASE_URL:
+  "https://script.google.com/macros/s/실제_배포_ID/exec",
+```
+
+Apps Script 코드를 변경했다면 기존 배포에서 **새 버전으로 다시 배포**해야 변경 내용이 실제 웹에 반영됩니다.
+
+---
+
+## GitHub Pages에 배포하기
+
+1. 프로젝트 파일을 GitHub 저장소의 루트에 업로드합니다.
+2. 첫 화면 파일의 이름이 `index.html`인지 확인합니다.
+3. 저장소의 Pages 배포 설정에서 사용할 브랜치와 루트 폴더를 선택합니다.
+4. 배포가 완료되면 생성된 HTTPS 주소로 접속합니다.
+
+`config.js`를 수정했는데 이전 설정이 계속 보이면 브라우저의 서비스 워커와 사이트 캐시를 지운 뒤 새로고침합니다.
+
+---
+
+## 현재 버전 안내
+
+현재 버전의 경로 비교는 사용자 경험과 화면 흐름을 보여주기 위한 웹 프로토타입입니다.  
+실제 길안내 서비스로 운영하려면 도로 경로 API, 실시간 기상 데이터, 위치별 바람 데이터가 추가로 필요합니다.
+
+바람길 제주는 의료·재난·운전 안전을 판단하는 도구가 아니라, 제주 이동 중 더 편안한 경로를 비교하기 위한 참고 서비스입니다. 실제 이동 시에는 도로 상황과 안전 안내를 우선해야 합니다.
+
+---
+
+## 한 문장으로 정리하면
+
+**바람길 제주는 제주 여행자의 옷차림과 기분까지 고려해, 빠른 길뿐 아니라 더 편안한 길을 선택할 수 있게 하는 바람 중심 길찾기 웹 서비스입니다.**
